@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RouterBase Developer Hub — One API for 200+ AI Models</title>
+    <meta name="description" content="Build with GPT, Claude, Gemini, and 200+ AI models through one OpenAI-compatible RouterBase API. Explore quickstarts, examples, API collections, and developer tools.">
+    <link rel="canonical" href="https://routerbase.github.io/">
+    <meta name="theme-color" content="#09090b">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RouterBase Developer Hub">
+    <meta property="og:title" content="RouterBase Developer Hub — One API for 200+ AI Models">
+    <meta property="og:description" content="Quickstarts, examples, API collections, and tools for building with RouterBase's OpenAI-compatible API.">
+    <meta property="og:url" content="https://routerbase.github.io/">
+    <meta property="og:image" content="https://avatars.githubusercontent.com/u/254267111?s=512&amp;v=4">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="RouterBase Developer Hub">
+    <meta name="twitter:description" content="Build with 200+ AI models through one OpenAI-compatible API.">
+    <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/254267111?s=512&amp;v=4">
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/254267111?s=64&amp;v=4">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "RouterBase",
+        "url": "https://routerbase.com",
+        "logo": "https://avatars.githubusercontent.com/u/254267111?s=512\u0026v=4",
+        "sameAs": [
+          "https://github.com/RouterBase",
+          "https://x.com/routerbase_com"
+        ],
+        "description": "RouterBase routes 200+ AI models through one OpenAI-compatible API."
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="RouterBase Developer Hub home">
+          <img src="https://avatars.githubusercontent.com/u/254267111?s=80&amp;v=4" alt="" width="36" height="36">
+          <span>RouterBase</span>
+          <span class="brand-label">Developers</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <a aria-current="page" href="/">Overview</a>
+          <a href="/get-started/">Get started</a>
+          <a href="#resources">Resources</a>
+          <a class="nav-github" href="https://github.com/RouterBase">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section class="hero">
+          <div class="eyebrow"><span></span> OpenAI-compatible AI gateway</div>
+          <h1>One API.<br><em>200+ AI models.</em></h1>
+          <p class="hero-copy">Build with GPT, Claude, Gemini, and models from leading providers without maintaining a separate integration for each one.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/get-started/">Start building <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="https://docs.routerbase.com">Read the docs <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="provider-row" aria-label="Supported model providers include">
+            <span>OpenAI</span><span>Anthropic</span><span>Google</span><span>Meta</span><span>and more</span>
+          </div>
+        </section>
+
+        <section class="code-window" aria-labelledby="code-title">
+          <div class="code-toolbar">
+            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span id="code-title">quickstart.ts</span>
+            <button class="copy-button" type="button" data-copy-target="quickstart-code">Copy</button>
+          </div>
+          <pre><code id="quickstart-code"><span class="token-keyword">import</span> OpenAI <span class="token-keyword">from</span> <span class="token-string">"openai"</span>;
+
+<span class="token-keyword">const</span> client = <span class="token-keyword">new</span> OpenAI({
+  apiKey: process.env.<span class="token-property">ROUTERBASE_API_KEY</span>,
+  baseURL: <span class="token-string">"https://routerbase.com/v1"</span>,
+});
+
+<span class="token-keyword">const</span> response = <span class="token-keyword">await</span> client.chat.completions.create({
+  model: process.env.<span class="token-property">ROUTERBASE_MODEL</span>,
+  messages: [{ role: <span class="token-string">"user"</span>, content: <span class="token-string">"Hello"</span> }],
+});</code></pre>
+        </section>
+
+        <section class="section" aria-labelledby="why-routerbase">
+          <div class="section-heading">
+            <p class="section-kicker">One integration</p>
+            <h2 id="why-routerbase">Build once. Choose the right model for every job.</h2>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="feature-number">01</span>
+              <h3>OpenAI-compatible</h3>
+              <p>Keep the SDK and request shape you already know. Change the API key and base URL to get started.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-number">02</span>
+              <h3>Unified model access</h3>
+              <p>Use one catalog and one endpoint across supported providers, model families, and modalities.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-number">03</span>
+              <h3>Resilient routing</h3>
+              <p>Build more dependable applications with smart routing and automatic fallback available behind the gateway.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section resources-section" id="resources" aria-labelledby="resources-title">
+          <div class="section-heading split-heading">
+            <div>
+              <p class="section-kicker">Developer resources</p>
+              <h2 id="resources-title">Everything you need to make the first request—and the next hundred.</h2>
+            </div>
+            <a class="text-link" href="https://github.com/RouterBase?tab=repositories">View all repositories <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="resource-grid">
+            <a class="resource-card resource-card-wide" href="/get-started/">
+              <span class="resource-icon" aria-hidden="true">⌁</span>
+              <div><h3>Quickstart</h3><p>Make your first request with Node.js, Python, or cURL.</p></div>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="resource-card" href="https://github.com/RouterBase/routerbase-examples">
+              <span class="resource-icon" aria-hidden="true">&lt;/&gt;</span>
+              <div><h3>Examples</h3><p>Practical starters for popular languages and runtimes.</p></div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="resource-card" href="https://routerbase.github.io/routerbase-api-collections/">
+              <span class="resource-icon" aria-hidden="true">{ }</span>
+              <div><h3>API Collections</h3><p>OpenAPI, Postman, Bruno, and Insomnia resources.</p></div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="resource-card" href="https://routerbase.github.io/routerbase-cookbook/">
+              <span class="resource-icon" aria-hidden="true">◎</span>
+              <div><h3>Cookbook</h3><p>Focused tutorials and reusable integration patterns.</p></div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="resource-card" href="https://routerbase.github.io/awesome-routerbase/">
+              <span class="resource-icon" aria-hidden="true">✦</span>
+              <div><h3>Awesome RouterBase</h3><p>Packages, SDKs, tools, and guides in one directory.</p></div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="cta-panel">
+          <div>
+            <p class="section-kicker">Ready when you are</p>
+            <h2>Ship your first RouterBase request.</h2>
+            <p>Pick a model from the live catalog, add your API key, and keep using the OpenAI-compatible tools you already know.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-light" href="https://routerbase.com/models">Explore models <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="https://docs.routerbase.com">Documentation</a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="footer-brand">
+          <img src="https://avatars.githubusercontent.com/u/254267111?s=64&amp;v=4" alt="" width="28" height="28">
+          <span>RouterBase</span>
+        </div>
+        <p>One API for GPT, Claude, Gemini &amp; 200+ AI models.</p>
+        <div class="footer-links">
+          <a href="https://routerbase.com">Website</a>
+          <a href="https://docs.routerbase.com">Docs</a>
+          <a href="https://github.com/RouterBase">GitHub</a>
+          <a href="mailto:support@routerbase.com">Support</a>
+        </div>
+      </footer>
+    </div>
+    <script src="/script.js" defer></script>
+  </body>
+</html>

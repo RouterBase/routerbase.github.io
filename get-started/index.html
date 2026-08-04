@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Get Started with RouterBase — Node.js, Python &amp; cURL</title>
+    <meta name="description" content="Make your first RouterBase API request with the OpenAI SDK, Python, or cURL, then discover available model IDs from the live catalog.">
+    <link rel="canonical" href="https://routerbase.github.io/get-started/">
+    <meta name="theme-color" content="#09090b">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="RouterBase Developer Hub">
+    <meta property="og:title" content="Get Started with RouterBase">
+    <meta property="og:description" content="Make your first OpenAI-compatible RouterBase request with Node.js, Python, or cURL.">
+    <meta property="og:url" content="https://routerbase.github.io/get-started/">
+    <meta property="og:image" content="https://avatars.githubusercontent.com/u/254267111?s=512&amp;v=4">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/254267111?s=64&amp;v=4">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Get Started with RouterBase",
+        "description": "Make your first OpenAI-compatible RouterBase request with Node.js, Python, or cURL.",
+        "author": { "@type": "Organization", "name": "RouterBase", "url": "https://routerbase.com" },
+        "mainEntityOfPage": "https://routerbase.github.io/get-started/"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="RouterBase Developer Hub home">
+          <img src="https://avatars.githubusercontent.com/u/254267111?s=80&amp;v=4" alt="" width="36" height="36">
+          <span>RouterBase</span>
+          <span class="brand-label">Developers</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <a href="/">Overview</a>
+          <a aria-current="page" href="/get-started/">Get started</a>
+          <a href="/#resources">Resources</a>
+          <a class="nav-github" href="https://github.com/RouterBase">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+
+      <main id="main" class="docs-layout">
+        <aside class="docs-sidebar" aria-label="On this page">
+          <p>On this page</p>
+          <a href="#before-you-start">Before you start</a>
+          <a href="#nodejs">Node.js</a>
+          <a href="#python">Python</a>
+          <a href="#curl">cURL</a>
+          <a href="#models">Find a model ID</a>
+          <a href="#next">Next steps</a>
+        </aside>
+
+        <article class="docs-content">
+          <div class="breadcrumb"><a href="/">Developer Hub</a><span>/</span><span>Get started</span></div>
+          <p class="section-kicker">Quickstart</p>
+          <h1>Make your first RouterBase request.</h1>
+          <p class="docs-lead">RouterBase exposes an OpenAI-compatible base URL, so you can use familiar SDKs and request shapes across the supported model catalog.</p>
+
+          <section id="before-you-start">
+            <h2>Before you start</h2>
+            <p>You need a RouterBase API key and a model ID from the live model catalog.</p>
+            <div class="callout">
+              <strong>Keep API keys server-side.</strong>
+              <p>Store your key in an environment variable. Never commit it to a repository or expose it in browser code.</p>
+            </div>
+            <div class="command-block">
+              <div class="code-toolbar"><span>Terminal</span><button class="copy-button" type="button" data-copy-target="env-code">Copy</button></div>
+              <pre><code id="env-code">export ROUTERBASE_API_KEY="your_api_key"
+export ROUTERBASE_MODEL="your_model_id"</code></pre>
+            </div>
+          </section>
+
+          <section id="nodejs">
+            <h2>Node.js</h2>
+            <p>Install the official OpenAI JavaScript SDK:</p>
+            <div class="command-block">
+              <div class="code-toolbar"><span>Terminal</span><button class="copy-button" type="button" data-copy-target="npm-code">Copy</button></div>
+              <pre><code id="npm-code">npm install openai</code></pre>
+            </div>
+            <p>Create <code>index.mjs</code>:</p>
+            <div class="command-block">
+              <div class="code-toolbar"><span>index.mjs</span><button class="copy-button" type="button" data-copy-target="node-code">Copy</button></div>
+              <pre><code id="node-code">import OpenAI from "openai";
+
+const client = new OpenAI({
+  apiKey: process.env.ROUTERBASE_API_KEY,
+  baseURL: "https://routerbase.com/v1",
+});
+
+const response = await client.chat.completions.create({
+  model: process.env.ROUTERBASE_MODEL,
+  messages: [{ role: "user", content: "Explain API routing in one sentence." }],
+});
+
+console.log(response.choices[0].message.content);</code></pre>
+            </div>
+            <p>Run it with <code>node index.mjs</code>.</p>
+          </section>
+
+          <section id="python">
+            <h2>Python</h2>
+            <p>Install the official OpenAI Python SDK:</p>
+            <div class="command-block">
+              <div class="code-toolbar"><span>Terminal</span><button class="copy-button" type="button" data-copy-target="pip-code">Copy</button></div>
+              <pre><code id="pip-code">python -m pip install openai</code></pre>
+            </div>
+            <p>Create <code>main.py</code>:</p>
+            <div class="command-block">
+              <div class="code-toolbar"><span>main.py</span><button class="copy-button" type="button" data-copy-target="python-code">Copy</button></div>
+              <pre><code id="python-code">import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["ROUTERBASE_API_KEY"],
+    base_url="https://routerbase.com/v1",
+)
+
+response = client.chat.completions.create(
+    model=os.environ["ROUTERBASE_MODEL"],
+    messages=[{"role": "user", "content": "Explain API routing in one sentence."}],
+)
+
+print(response.choices[0].message.content)</code></pre>
+            </div>
+            <p>Run it with <code>python main.py</code>.</p>
+          </section>
+
+          <section id="curl">
+            <h2>cURL</h2>
+            <p>Call the chat completions endpoint without installing an SDK:</p>
+            <div class="command-block">
+              <div class="code-toolbar"><span>Terminal</span><button class="copy-button" type="button" data-copy-target="curl-code">Copy</button></div>
+              <pre><code id="curl-code">curl https://routerbase.com/v1/chat/completions \
+  -H "Authorization: Bearer $ROUTERBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "'"$ROUTERBASE_MODEL"'",
+    "messages": [
+      {"role": "user", "content": "Explain API routing in one sentence."}
+    ]
+  }'</code></pre>
+            </div>
+          </section>
+
+          <section id="models">
+            <h2>Find a model ID</h2>
+            <p>Model availability changes over time. Use the live catalog or the models endpoint instead of hard-coding an ID copied from an old example.</p>
+            <div class="inline-actions">
+              <a class="button button-primary" href="https://routerbase.com/models">Browse model catalog <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="https://docs.routerbase.com/api-reference/models">Models API reference <span aria-hidden="true">↗</span></a>
+            </div>
+          </section>
+
+          <section id="next">
+            <h2>Next steps</h2>
+            <div class="next-grid">
+              <a href="https://github.com/RouterBase/routerbase-examples"><strong>Explore examples</strong><span>Node.js, Python, Docker, Go, Ruby, and TypeScript runtimes. →</span></a>
+              <a href="https://routerbase.github.io/routerbase-api-collections/"><strong>Import a collection</strong><span>Use OpenAPI, Postman, Bruno, or Insomnia. →</span></a>
+              <a href="https://routerbase.github.io/routerbase-cookbook/"><strong>Read the cookbook</strong><span>Follow focused tutorials and integration patterns. →</span></a>
+              <a href="https://docs.routerbase.com"><strong>Open the docs</strong><span>Review endpoints, request parameters, and guides. →</span></a>
+            </div>
+          </section>
+        </article>
+      </main>
+
+      <footer>
+        <div class="footer-brand">
+          <img src="https://avatars.githubusercontent.com/u/254267111?s=64&amp;v=4" alt="" width="28" height="28">
+          <span>RouterBase</span>
+        </div>
+        <p>One API for GPT, Claude, Gemini &amp; 200+ AI models.</p>
+        <div class="footer-links">
+          <a href="https://routerbase.com">Website</a><a href="https://docs.routerbase.com">Docs</a><a href="https://github.com/RouterBase">GitHub</a><a href="mailto:support@routerbase.com">Support</a>
+        </div>
+      </footer>
+    </div>
+    <script src="/script.js" defer></script>
+  </body>
+</html>
